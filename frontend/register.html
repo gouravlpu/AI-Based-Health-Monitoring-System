@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Edge-AI Health Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-brand">
+            <div class="logo-icon">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M24 4L8 12v12c0 11 6.5 21.5 16 26 9.5-4.5 16-15 16-26V12L24 4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M18 24l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h1>Create Account</h1>
+            <p>Edge-AI Health Monitor</p>
+        </div>
+        <form method="post" action="/register/" class="auth-form">
+            {% csrf_token %}
+            {% if error %}
+            <p class="error-message">{{ error }}</p>
+            {% endif %}
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" required autofocus value="{{ username }}">
+            </div>
+            <div class="form-group">
+                <label>Email (optional)</label>
+                <input type="email" name="email" value="{{ email }}">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+            <p class="auth-footer">Already have an account? <a href="/">Sign In</a></p>
+        </form>
+    </div>
+    <div class="auth-bg">
+        <div class="grid-pattern"></div>
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+</body>
+</html>

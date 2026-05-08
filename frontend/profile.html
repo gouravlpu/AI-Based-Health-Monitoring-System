@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Edge-AI Health Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo-mini">⚡</span>
+            <a href="/dashboard/">Edge Health</a>
+        </div>
+        <div class="nav-links">
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/profile/">Profile</a>
+        </div>
+        <div class="nav-user">
+            <span>{{ user.username }}</span>
+            <a href="/logout/" class="btn btn-ghost">Logout</a>
+        </div>
+    </nav>
+
+    <main class="profile-page">
+        <div class="profile-card">
+            <h1>Account Profile</h1>
+            <div class="profile-info">
+                <div class="profile-avatar">{{ user.username|slice:":1"|upper }}</div>
+                <div class="profile-details">
+                    <p><strong>Username</strong> {{ user.username }}</p>
+                    <p><strong>Email</strong> {{ user.email|default:"Not set" }}</p>
+                    <p><strong>Member since</strong> {{ user.date_joined|date:"F Y" }}</p>
+                </div>
+            </div>
+            <div class="profile-actions">
+                <a href="/dashboard/" class="btn btn-primary">Back to Dashboard</a>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <h2>About Edge-AI Health</h2>
+            <p>This platform uses Edge-AI for real-time health anomaly detection. Your vital signs are analyzed using a combination of rule-based thresholds and machine learning (Isolation Forest) to identify unusual patterns.</p>
+            <p><strong>Tracked vitals:</strong> Heart rate, blood pressure, SpO2, body temperature, respiratory rate.</p>
+        </div>
+    </main>
+</body>
+</html>
